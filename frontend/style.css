@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f7fc;
+    color: #25213b;
+}
+
+
+/* Navigation bar */
+
+header {
+    background-color: white;
+    padding: 18px 8%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #7045d6;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    color: #7045d6;
+}
+
+
+/* Hero section */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #7045d6, #a47af5);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    max-width: 550px;
+    margin: auto;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    background-color: #25213b;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+.search-box button:hover {
+    background-color: #171329;
+}
+
+
+/* Categories */
+
+.categories {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.categories h2,
+.deals h2,
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 30px 15px;
+    border-radius: 12px;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.category-card h3 {
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    color: #7045d6;
+}
+
+
+/* Product section */
+
+.deals {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.deals>p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+
+/* About section */
+
+.about {
+    background: #eee8fc;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+
+/* Footer */
+
+footer {
+    background: #25213b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero h1 {
+        font-size: 29px;
+    }
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .search-box input,
+    .search-box button {
+        border-radius: 8px;
+    }
+}
+
+
+/* Product cards */
+
+.product-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card h3 {
+    color: #25213b;
+    margin-bottom: 10px;
+}
+
+.product-category {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.price-list {
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.lowest-price {
+    background: #e9f9ef;
+    color: #168044;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-card button {
+    background: #7045d6;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.product-card button:hover {
+    background: #5630b5;
+}
