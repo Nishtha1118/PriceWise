@@ -1,71 +1,23 @@
 // Sample product data for PriceWise
-const products = [{
-        id: 1,
-        name: "Nike Air Max Shoes",
-        category: "Footwear",
-        prices: {
-            Amazon: 3499,
-            Flipkart: 3199,
-            Myntra: 2899,
-            AJIO: 2699
+let products = [];
+
+async function loadProducts() {
+    try {
+        const response = await fetch("http://127.0.0.1:8000/products");
+
+        if (!response.ok) {
+            throw new Error("Failed to load products");
         }
-    },
-    {
-        id: 2,
-        name: "Adidas Running Shoes",
-        category: "Footwear",
-        prices: {
-            Amazon: 2999,
-            Flipkart: 2799,
-            Myntra: 2599,
-            AJIO: 2699
-        }
-    },
-    {
-        id: 3,
-        name: "Men's Casual Shirt",
-        category: "Fashion",
-        prices: {
-            Amazon: 899,
-            Flipkart: 799,
-            Myntra: 699,
-            AJIO: 749
-        }
-    },
-    {
-        id: 4,
-        name: "Women's Summer Dress",
-        category: "Fashion",
-        prices: {
-            Amazon: 1299,
-            Flipkart: 1099,
-            Myntra: 999,
-            AJIO: 899
-        }
-    },
-    {
-        id: 5,
-        name: "Wireless Headphones",
-        category: "Electronics",
-        prices: {
-            Amazon: 1999,
-            Flipkart: 1799,
-            Myntra: 1899,
-            AJIO: 1699
-        }
-    },
-    {
-        id: 6,
-        name: "Skin Care Kit",
-        category: "Beauty",
-        prices: {
-            Amazon: 799,
-            Flipkart: 749,
-            Myntra: 699,
-            AJIO: 729
-        }
+
+        const data = await response.json();
+        products = data.products;
+
+        displayProducts(products);
+
+    } catch (error) {
+        console.error("Error loading products:", error);
     }
-];
+}
 
 // Find the lowest price
 function findLowestPrice(prices) {
@@ -174,4 +126,4 @@ document.getElementById("searchInput").addEventListener("keydown", function(even
 });
 
 // Display all products when page loads
-displayProducts(products);
+loadProducts();

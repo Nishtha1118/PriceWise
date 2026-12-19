@@ -4,79 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PriceWise | Compare Prices</title>
+    <title>PriceWise | Shop Smart, Save More</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">PriceWise</h2>
+    <header class="navbar">
+        <a href="#home" class="logo">Price<span>Wise.</span></a>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#categories">Categories</a></li>
-                <li><a href="#deals">Deals</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#deals">Best Deals</a>
+            <a href="#about">About</a>
         </nav>
+
+        <a href="#deals" class="nav-button">Explore Deals</a>
     </header>
 
-    <section class="hero" id="home">
-        <h1>Find the Best Price, Every Time!</h1>
-        <p>Compare product prices across multiple shopping platforms.</p>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-tag">SMART SHOPPING STARTS HERE</span>
 
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search for a product...">
-            <button onclick="searchProducts()">Search</button>
-        </div>
-    </section>
+                <h1>Shop Smart.<br>
+                    <span>Save More.</span>
+                </h1>
 
-    <section class="categories" id="categories">
-        <h2>Explore Categories</h2>
+                <p>
+                    Compare prices across your favourite shopping platforms and discover the best deals in one place.
+                </p>
 
-        <div class="category-container">
-            <div class="category-card" onclick="filterCategory('Fashion')">
-                👕
-                <h3>Fashion</h3>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products, brands...">
+                    <button onclick="searchProducts()">Search</button>
+                </div>
+
+                <small>Compare prices. Make smarter decisions.</small>
             </div>
 
-            <div class="category-card" onclick="filterCategory('Footwear')">
-                👟
-                <h3>Footwear</h3>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Modern shopping store">
+            </div>
+        </section>
+
+        <section class="categories section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">EXPLORE</span>
+                    <h2>Shop by Category</h2>
+                </div>
+                <p>Find the products you love.</p>
             </div>
 
-            <div class="category-card" onclick="filterCategory('Electronics')">
-                💻
-                <h3>Electronics</h3>
+            <div class="category-container">
+                <div class="category-card" onclick="filterCategory('Fashion')">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Fashion">
+                    <h3>Fashion</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Footwear')">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Footwear">
+                    <h3>Footwear</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Electronics')">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Electronics">
+                    <h3>Electronics</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Beauty')">
+                    <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500" alt="Beauty">
+                    <h3>Beauty</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="deals section" id="deals">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">PRICE COMPARISON</span>
+                    <h2>Discover the Best Deals</h2>
+                </div>
             </div>
 
-            <div class="category-card" onclick="filterCategory('Beauty')">
-                💄
-                <h3>Beauty</h3>
-            </div>
-        </div>
-    </section>
+            <div class="product-container" id="productContainer"></div>
 
-    <section class="deals" id="deals">
-        <h2>Compare Prices</h2>
-        <p>Find the lowest price for your favourite products.</p>
+            <p id="noResults" hidden>No products found. Try another search.</p>
+        </section>
 
-        <div class="product-container" id="productContainer">
-        </div>
-
-        <p id="noResults" hidden>No products found.</p>
-    </section>
-
-    <section class="about" id="about">
-        <h2>About PriceWise</h2>
-        <p>
-            PriceWise helps customers compare product prices across shopping platforms and find better deals.
-        </p>
-    </section>
+        <section class="about section" id="about">
+            <span class="small-heading">ABOUT US</span>
+            <h2>Better Shopping Decisions Start Here.</h2>
+            <p>
+                PriceWise helps shoppers compare product prices across different online shopping platforms and discover better deals.
+            </p>
+        </section>
+    </main>
 
     <footer>
+        <h2>PriceWise.</h2>
+        <p>Shop smart. Save more.</p>
         <p>© 2026 PriceWise. All rights reserved.</p>
     </footer>
 
