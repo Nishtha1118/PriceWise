@@ -1,3 +1,5 @@
+from database import SessionLocal
+from models import Product
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,35 +28,31 @@ def home():
 def health_check():
     return {"status": "healthy"}
 
+
 @app.get("/products")
 def get_products():
-    return {
-        "message": "Product API is working",
-        "products": [
-            {
-                "id": 1,
-                "name": "Nike Air Max Shoes",
-                "category": "Footwear",
-                "prices": {
-                    "Amazon": 3499,
-                    "Flipkart": 3199,
-                    "Myntra": 2899,
-                    "AJIO": 2699
+    db = SessionLocal()
+
+    try:
+        products = db.query(Product).all()
+
+        return {
+            "message": "Products fetched from MySQL",
+            "total_products": len(products),
+            "products": [
+                {
+                    "id": product.id,
+                    "name": product.name,
+                    "category": product.category,
+                    "description": product.description
                 }
-            },
-            {
-                "id": 2,
-                "name": "Adidas Running Shoes",
-                "category": "Footwear",
-                "prices": {
-                    "Amazon": 2999,
-                    "Flipkart": 2799,
-                    "Myntra": 2599,
-                    "AJIO": 2699
-                }
-            }
-        ]
-    }
+                for product in products
+            ]
+        }
+
+    finally:
+        db.close()
+
 
 @app.get("/products/search")
 def search_products(name: str):

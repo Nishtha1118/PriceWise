@@ -1,7 +1,10 @@
-// Sample product data for PriceWise
+// PriceWise - Product data from MySQL
 let products = [];
 
+// Load products from FastAPI
 async function loadProducts() {
+    const container = document.getElementById("productContainer");
+
     try {
         const response = await fetch("http://127.0.0.1:8000/products");
 
@@ -10,23 +13,19 @@ async function loadProducts() {
         }
 
         const data = await response.json();
-        products = data.products;
+        products = data.products || [];
 
         displayProducts(products);
 
     } catch (error) {
         console.error("Error loading products:", error);
+
+        container.innerHTML =
+            "<p>Unable to load products. Please check the backend server.</p>";
     }
 }
 
-// Find the lowest price
-function findLowestPrice(prices) {
-    return Object.entries(prices).reduce((lowest, current) => {
-        return current[1] < lowest[1] ? current : lowest;
-    });
-}
-
-// Display products on the homepage
+// Display products
 function displayProducts(productList) {
     const container = document.getElementById("productContainer");
     const noResults = document.getElementById("noResults");
@@ -41,31 +40,29 @@ function displayProducts(productList) {
     noResults.hidden = true;
 
     productList.forEach(product => {
-        const lowest = findLowestPrice(product.prices);
-
-        const priceList = Object.entries(product.prices)
-            .map(([store, price]) => `
-                <p>${store}: ₹${price.toLocaleString("en-IN")}</p>
-            `).join("");
 
         const card = document.createElement("div");
         card.className = "product-card";
 
         card.innerHTML = `
             <h3>${product.name}</h3>
-            <p class="product-category">${product.category}</p>
+
+            <p class="product-category">
+                ${product.category || "General"}
+            </p>
+
+            <p>${product.description || "No description available."}</p>
 
             <div class="price-list">
-                ${priceList}
+                <p>Retailer prices will be available soon.</p>
             </div>
 
             <div class="lowest-price">
-                Lowest Price: ₹${lowest[1].toLocaleString("en-IN")}
-                <p>Available at ${lowest[0]}</p>
+                Price comparison coming soon!
             </div>
 
             <button onclick="compareProduct(${product.id})">
-                Compare Prices
+                View Product
             </button>
         `;
 
@@ -81,17 +78,8 @@ function searchProducts() {
         .trim();
 
     const filteredProducts = products.filter(product =>
-        product.name.toLowerCase().includes(searchText) ||
-        product.category.toLowerCase().includes(searchText)
-    );
-
-    displayProducts(filteredProducts);
-}
-
-// Filter products by category
-function filterCategory(category) {
-    const filteredProducts = products.filter(product =>
-        product.category === category
+        (product.name || "").toLowerCase().includes(searchText) ||
+        (product.category || "").toLowerCase().includes(searchText)
     );
 
     displayProducts(filteredProducts);
@@ -101,29 +89,45 @@ function filterCategory(category) {
     });
 }
 
-// Compare prices
+// Filter products by category
+function filterCategory(category) {
+    const filteredProducts = products.filter(product =>
+        (product.category || "").toLowerCase() === category.toLowerCase()
+    );
+
+    displayProducts(filteredProducts);
+
+    document.getElementById("deals").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// View product details
 function compareProduct(productId) {
     const product = products.find(p => p.id === productId);
 
-    const sortedPrices = Object.entries(product.prices)
-        .sort((a, b) => a[1] - b[1]);
-
-    const message = sortedPrices
-        .map(([store, price]) => `${store}: ₹${price}`)
-        .join("\n");
+    if (!product) {
+        alert("Product not found!");
+        return;
+    }
 
     alert(
-        product.name + "\n\n" +
-        "Price comparison:\n" + message
+        "Product: " + product.name +
+        "\nCategory: " + product.category +
+        "\nDescription: " + product.description +
+        "\n\nRetailer price comparison will be added soon!"
     );
 }
 
 // Search when Enter is pressed
-document.getElementById("searchInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchProducts();
+document.getElementById("searchInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            searchProducts();
+        }
     }
-});
+);
 
-// Display all products when page loads
+// Load products when page opens
 loadProducts();
